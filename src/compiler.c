@@ -815,7 +815,13 @@ static void ifStatement() {
     patchJump(thenJump);
     emitByte(OP_POP);
 
-    if (match(TOKEN_ELSE)) statement();
+    if (match(TOKEN_ELSE)) {
+        if (match(TOKEN_IF)) {
+            ifStatement();
+        } else {
+            statement();
+        }
+    }
     patchJump(elseJump);
 }
 
