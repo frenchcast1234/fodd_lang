@@ -28,6 +28,12 @@ static char *readFile(const char *path) {
         exit(74);
     }
 
+    size_t lenPath = strlen(path);
+    if (lenPath < 3 || strcmp(path + (lenPath - 3), ".fd") != 0) {
+        fprintf(stderr, "The file's name does not end with '.fd'.\n");
+        exit(74);
+    } 
+
     fseek(file, 0L, SEEK_END);
     size_t fileSize = ftell(file);
     rewind(file);
