@@ -168,7 +168,7 @@ static void emitReturn() {
     if (current->type == TYPE_INITIALIZER) {
         emitBytes(OP_GET_LOCAL, 0);
     } else {
-        emitByte(OP_NIL);
+        emitByte(OP_NULL);
     }
 
     emitByte(OP_RETURN);
@@ -446,8 +446,8 @@ static void literal(bool canAssign) {
         case TOKEN_TRUE:
             emitByte(OP_TRUE);
             break;
-        case TOKEN_NIL:
-            emitByte(OP_NIL);
+        case TOKEN_NULL:
+            emitByte(OP_NULL);
             break;
         default:
             return; // Unreachable
@@ -589,7 +589,7 @@ ParseRule rules[] = {
     [TOKEN_FOR]           = {NULL,     NULL,   PREC_NONE},
     [TOKEN_FUNCTION]           = {NULL,     NULL,   PREC_NONE},
     [TOKEN_IF]            = {NULL,     NULL,   PREC_NONE},
-    [TOKEN_NIL]           = {literal,  NULL,   PREC_NONE},
+    [TOKEN_NULL]           = {literal,  NULL,   PREC_NONE},
     [TOKEN_OR]            = {NULL,     or_ ,   PREC_OR},
     [TOKEN_PRINT]         = {NULL,     NULL,   PREC_NONE},
     [TOKEN_RETURN]        = {NULL,     NULL,   PREC_NONE},
@@ -741,7 +741,7 @@ static void varDeclaration() {
     if (match(TOKEN_EQUAL)) {
         expression();
     } else {
-        emitByte(OP_NIL);
+        emitByte(OP_NULL);
     }
 
     consume(TOKEN_SEMICOLON, "Expect ';' after variable declaration");

@@ -82,7 +82,7 @@ static ObjString *allocateString(char *chars, int length, uint32_t hash) {
     string->hash = hash;
 
     push(OBJ_VAL(string));
-    tableSet(&vm.strings, string, NIL_VAL);
+    tableSet(&vm.strings, string, NULL_VAL);
     pop();
     return string;
 }
@@ -112,7 +112,7 @@ ObjUpvalue *newUpvalue(Value *slot) {
     ObjUpvalue *upvalue = ALLOCATE_OBJ(ObjUpvalue, OBJ_UPVALUE);
     upvalue->location = slot;
     upvalue->next = NULL;
-    upvalue->closed = NIL_VAL;
+    upvalue->closed = NULL_VAL;
     return upvalue; 
 }
 
