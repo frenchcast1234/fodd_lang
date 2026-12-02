@@ -587,7 +587,7 @@ ParseRule rules[] = {
     [TOKEN_ELSE]          = {NULL,     NULL,   PREC_NONE},
     [TOKEN_FALSE]         = {literal,  NULL,   PREC_NONE},
     [TOKEN_FOR]           = {NULL,     NULL,   PREC_NONE},
-    [TOKEN_FUN]           = {NULL,     NULL,   PREC_NONE},
+    [TOKEN_FUNCTION]           = {NULL,     NULL,   PREC_NONE},
     [TOKEN_IF]            = {NULL,     NULL,   PREC_NONE},
     [TOKEN_NIL]           = {literal,  NULL,   PREC_NONE},
     [TOKEN_OR]            = {NULL,     or_ ,   PREC_OR},
@@ -871,7 +871,7 @@ static void synchronize() {
         if (parser.previous.type == TOKEN_EOF) return;
         switch (parser.current.type) {
             case TOKEN_CLASS:
-            case TOKEN_FUN:
+            case TOKEN_FUNCTION:
             case TOKEN_VAR:
             case TOKEN_FOR:
             case TOKEN_IF:
@@ -890,7 +890,7 @@ static void synchronize() {
 static void declaration() {
     if (match(TOKEN_CLASS)) {
         classDeclaration();
-    } else if (match(TOKEN_FUN)) {
+    } else if (match(TOKEN_FUNCTION)) {
         funDeclaration();
     } else if (match(TOKEN_VAR)) {
         varDeclaration();
