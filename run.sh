@@ -15,8 +15,10 @@ showHelp() {
     echo "    Build"
     echo "    $cmd_name build"
 }
-
-if [ "$1" = "run" ]; then
+if [ -z "$1" ]; then
+    gcc -std=c11 -O2 main.c src/*.c -o fodd_lang
+    ./fodd_lang
+elif [ "$1" = "run" ]; then
     if [ -z "$2" ]; then
         ./fodd_lang
     elif [ "$2" = "-b" ]; then # With build
@@ -38,7 +40,7 @@ elif [ "$1" = "build" ]; then
     gcc -std=c11 -O2 main.c src/*.c -o fodd_lang
 elif [ "$1" = "version" ]; then
     echo $version
-elif [ "$1" = "help" ] || [ -z "$1" ]; then
+elif [ "$1" = "help" ]; then
     showHelp
 else 
     echo "Unknown command: $1"
